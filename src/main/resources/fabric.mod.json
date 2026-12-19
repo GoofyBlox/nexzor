@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "nexzor",
+	"version": "${version}",
+	"name": "Nexzor",
+	"description": "Client-side FPS booster for low-end devices.",
+	"authors": [
+		"Nexzor contributors"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.nexzor.NexzorClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "nexzor.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
