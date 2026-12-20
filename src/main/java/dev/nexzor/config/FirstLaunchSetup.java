@@ -88,10 +88,10 @@ public final class FirstLaunchSetup {
 	}
 
 	private static int presetRank(GraphicsPreset preset) {
-		return switch (preset) {
-			case FAST -> 0;
-			case FANCY -> 1;
-			case FABULOUS -> 2;
+		return switch (preset.name()) {
+			case "FAST" -> 0;
+			case "FANCY" -> 1;
+			case "FABULOUS" -> 2;
 			default -> 3;
 		};
 	}
@@ -104,10 +104,11 @@ public final class FirstLaunchSetup {
 	}
 
 	private static int cloudRank(CloudStatus status) {
-		return switch (status) {
-			case OFF -> 0;
-			case FAST -> 1;
-			case FANCY -> 2;
+		return switch (status.name()) {
+			case "OFF" -> 0;
+			case "FAST" -> 1;
+			case "FANCY" -> 2;
+			default -> 3;
 		};
 	}
 
@@ -126,10 +127,11 @@ public final class FirstLaunchSetup {
 	}
 
 	private static int particleRank(ParticleStatus status) {
-		return switch (status) {
-			case ALL -> 2;
-			case DECREASED -> 1;
-			case MINIMAL -> 0;
+		return switch (status.name()) {
+			case "ALL" -> 2;
+			case "DECREASED" -> 1;
+			case "MINIMAL" -> 0;
+			default -> -1;
 		};
 	}
 }

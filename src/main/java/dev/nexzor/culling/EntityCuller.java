@@ -105,7 +105,7 @@ public final class EntityCuller {
 				&& ((EntityHitResult) hit).getEntity() == entity) {
 			return true;
 		}
-		if (entity.getVehicle() != null || entity.hasPassengers()) {
+		if (entity.getVehicle() != null || entity.getControllingPassenger() != null) {
 			return true;
 		}
 		if (entity instanceof Leashable leashable && leashable.isLeashed()) {
