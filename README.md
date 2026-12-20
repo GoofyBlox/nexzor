@@ -43,7 +43,7 @@ If the game crashed or was killed before the title screen loaded, the next start
 gradle build --no-daemon
 ```
 
-Java 21, Mojang official mappings and the same toolchain as the official Fabric example mod for 1.21.11.
+Building needs a Java 25 JDK to run Gradle and Loom 1.20, the same as the official Fabric example mod for 1.21.11. The mod compiles with release 21 and runs on Java 21.
 
 ## License
 

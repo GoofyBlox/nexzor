@@ -1,42 +1,49 @@
 package dev.nexzor.mixin;
 
 import dev.nexzor.culling.SkyWeather;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LevelRenderer.class)
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+
+/**
+ * Tier 2 weather reduction: scales (or zeroes) the client-side rain and
+ * thunder render levels. Weather simulation is untouched: this only makes
+ * rain, snow, weather particles and rain fog cheap to render (or not render
+ * at all).
+ *
+ * <p>Targets verified against 1.21.11 sources: {@code Level.getRainLevel(float)}
+ * and {@code Level.getThunderLevel(float)}.
+ */
+@Mixin(Level.class)
 public abstract class SkyWeatherMixin {
 
-	@Inject(method = "renderSky", at = @At("HEAD"), cancellable = true, require = 0)
-	private void nexzor$cheaperSky(CallbackInfo ci) {
-		if (!SkyWeather.enabled || !SkyWeather.cheaperSky) return;
+	@ModifyReturnValue(method = "getRainLevel(F)F", at = @At("RETURN"))
+	private float nexzor$cheaperRain(float original) {
+		if (!SkyWeather.enabled) return original;
 		try {
-			ci.cancel();
+			if (SkyWeather.reduceWeather) {
+				return 0.0F;
+			}
+			return (float) (original * SkyWeather.weatherStrength);
 		} catch (Throwable t) {
 			SkyWeather.disable(t);
+			return original;
 		}
 	}
 
-	@Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true, require = 0)
-	private void nexzor$cheaperClouds(CallbackInfo ci) {
-		if (!SkyWeather.enabled || !SkyWeather.cheaperClouds) return;
+	@ModifyReturnValue(method = "getThunderLevel(F)F", at = @At("RETURN"))
+	private float nexzor$cheaperThunder(float original) {
+		if (!SkyWeather.enabled) return original;
 		try {
-			ci.cancel();
+			if (SkyWeather.reduceWeather) {
+				return 0.0F;
+			}
+			return (float) (original * SkyWeather.weatherStrength);
 		} catch (Throwable t) {
 			SkyWeather.disable(t);
-		}
-	}
-
-	@Inject(method = "renderWeather", at = @At("HEAD"), cancellable = true, require = 0)
-	private void nexzor$reduceWeather(CallbackInfo ci) {
-		if (!SkyWeather.enabled || !SkyWeather.reduceWeather) return;
-		try {
-			ci.cancel();
-		} catch (Throwable t) {
-			SkyWeather.disable(t);
+			return original;
 		}
 	}
 }

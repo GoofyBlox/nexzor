@@ -18,6 +18,8 @@ import net.minecraft.world.phys.HitResult;
 public final class EntityCuller {
 
 	public static volatile boolean enabled;
+	// name tag and shadow limits stay on when another mod does entity culling
+	public static volatile boolean limitsEnabled;
 
 	private static volatile double hostileDistance;
 	private static volatile double passiveDistance;
@@ -35,6 +37,7 @@ public final class EntityCuller {
 	public static void init(NexzorConfig config) {
 		NexzorConfig.EntityCulling culling = config.entityCulling;
 		enabled = culling.enabled;
+		limitsEnabled = culling.enabled;
 		hostileDistance = culling.hostileDistance;
 		passiveDistance = culling.passiveDistance;
 		itemDistance = culling.itemDistance;
@@ -48,7 +51,13 @@ public final class EntityCuller {
 
 	public static void disable(Throwable error) {
 		enabled = false;
+		limitsEnabled = false;
 		FeatureGuard.logOnce("entityCulling", error);
+	}
+
+	public static void disableLimits(Throwable error) {
+		limitsEnabled = false;
+		FeatureGuard.logOnce("nameTagShadowLimits", error);
 	}
 
 	public static boolean shouldSkip(Entity entity) {
@@ -96,10 +105,10 @@ public final class EntityCuller {
 				&& ((EntityHitResult) hit).getEntity() == entity) {
 			return true;
 		}
-		if (entity.getVehicle() != null || entity.hasPassengers()) {
+		if (entity.getVehicle() != null || entity.getControllingPassenger() != null) {
 			return true;
 		}
-		if (entity instanceof Leashable leashable && leashable.getLeashHolder() != null) {
+		if (entity instanceof Leashable leashable && leashable.isLeashed()) {
 			return true;
 		}
 		Entity viewer = viewerOf(minecraft);

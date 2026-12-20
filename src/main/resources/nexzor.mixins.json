@@ -8,13 +8,14 @@
 	},
 	"client": [
 		"EntityRenderMixin",
-		"NameTagMixin",
-		"ShadowMixin",
+		"EntityRenderStateMixin",
 		"BlockEntityRenderMixin",
 		"ParticleLimiterMixin",
 		"TextureAnimationMixin",
 		"SkyWeatherMixin",
-		"FogThickenMixin",
+		"CloudOverrideMixin",
+		"SkyPassMixin",
+		"AtmosphericFogMixin",
 		"LightmapThrottleMixin"
 	]
 }

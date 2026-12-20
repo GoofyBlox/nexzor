@@ -43,7 +43,7 @@ public final class AdaptiveRenderDistance {
 			if (minecraft == null || minecraft.options == null || minecraft.level == null) {
 				return;
 			}
-			OptionInstance<Integer> option = minecraft.options.getRenderDistance();
+			OptionInstance<Integer> option = minecraft.options.renderDistance();
 			int chosen = option.get();
 			if (current < 0 || chosen != current) {
 				// the player changed the option, their value is the new bound

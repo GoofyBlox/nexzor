@@ -15,7 +15,7 @@ public final class NexzorConfig {
 	public static final class FirstLaunch {
 		public boolean enabled = true;
 		public int renderDistance = 8;
-		public double entityDistanceScaling = 0.5;
+		public double entityDistanceScaling = 0.75;
 		public int biomeBlendRadius = 2;
 		public int mipmapLevels = 0;
 	}
@@ -69,6 +69,7 @@ public final class NexzorConfig {
 	public static final class SkyWeather {
 		public boolean enabled = true;
 		public boolean reduceWeather = true;
+		public double weatherStrength = 0.35;
 		public boolean cheaperSky = true;
 		public boolean cheaperClouds = true;
 		public boolean cheaperFog = true;
@@ -163,6 +164,8 @@ public final class NexzorConfig {
 		entityCulling.otherDistance = clampInt(entityCulling.otherDistance, 8, 256);
 		entityCulling.nameTagDistance = clampInt(entityCulling.nameTagDistance, 8, 256);
 		entityCulling.shadowDistance = clampInt(entityCulling.shadowDistance, 4, 256);
+
+		skyWeather.weatherStrength = clampDouble(skyWeather.weatherStrength, 0.0, 1.0);
 
 		blockEntityCulling.entityCullDistance = clampInt(blockEntityCulling.entityCullDistance, 8, 256);
 
