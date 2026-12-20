@@ -41,6 +41,7 @@ public final class SafeMode {
 
 	public static void disableMixinFeatures() {
 		EntityCuller.enabled = false;
+		EntityCuller.limitsEnabled = false;
 		BlockEntityCuller.enabled = false;
 		ParticleBudget.enabled = false;
 		TextureAnimationThrottle.enabled = false;

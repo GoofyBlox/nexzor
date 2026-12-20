@@ -7,6 +7,7 @@ public final class SkyWeather {
 
 	public static volatile boolean enabled;
 	public static volatile boolean reduceWeather;
+	public static volatile double weatherStrength;
 	public static volatile boolean cheaperSky;
 	public static volatile boolean cheaperClouds;
 	public static volatile boolean cheaperFog;
@@ -18,6 +19,7 @@ public final class SkyWeather {
 		NexzorConfig.SkyWeather skyWeather = config.skyWeather;
 		enabled = skyWeather.enabled;
 		reduceWeather = skyWeather.reduceWeather;
+		weatherStrength = skyWeather.weatherStrength;
 		cheaperSky = skyWeather.cheaperSky;
 		cheaperClouds = skyWeather.cheaperClouds;
 		cheaperFog = skyWeather.cheaperFog;
